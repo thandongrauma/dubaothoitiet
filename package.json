@@ -1,0 +1,11 @@
+{
+"name": "weather-ai-crypto-dashboard",
+"version": "1.0.0",
+"description": "Hệ thống tích hợp giám sát chuỗi thời gian khí tượng, phân tích lỗi cảm biến bằng học máy và giả lập mật mã hậu lượng tử.",
+"main": "server.js",
+"dependencies": {
+"express": "^4.18.2",
+"cors": "^2.8.5",
+"sqlite3": "^5.1.6"
+}
+}

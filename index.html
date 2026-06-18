@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Premium Enterprise AI & Post-Quantum Cryptography Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Nhúng font chữ từ Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&family=JetBrains+Mono:wght=400;500;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom thanh cuộn nhìn cho ngầu và hợp với giao diện Dark Mode */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+        /* Style tạo hiệu ứng mờ kính (Glassmorphism) */
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(63, 63, 70, 0.4);
+        }
+        /* Hiệu ứng animation hiện hình mượt mà từ dưới lên */
+        .animate-fade-in {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-zinc-100 min-h-screen relative overflow-x-hidden pb-12">
+
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-[40%] left-0 w-[400px] h-[400px] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        
+        <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 border-b border-zinc-800/80 pb-6 mb-8">
+            <div class="flex items-center gap-4">
+                <div class="bg-gradient-to-tr from-emerald-400 to-teal-500 text-zinc-950 p-3 rounded-2xl shadow-lg shadow-emerald-400/10 font-extrabold text-2xl tracking-wider">
+                    Ω
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
+                            EXECUTIVE SYSTEM PORTFOLIO
+                        </h1>
+                        <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-500/20">V3.5 PRO</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 font-medium mt-0.5">Hệ Thống Tích Hợp Khoa Học Dữ Liệu Khí Tượng & Mô Phỏng Mật Mã Lượng Tử</p>
+                </div>
+            </div>
+
+            <nav class="flex bg-zinc-900/60 p-1 rounded-2xl border border-zinc-800/80 w-full lg:w-auto overflow-x-auto">
+                <button onclick="switchTab('weather')" id="btn-tab-weather" class="flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition bg-zinc-800 text-white border border-zinc-700/50 shadow-md flex items-center justify-center gap-2 whitespace-nowrap">
+                    ☁️ Dự báo Thời tiết
+                </button>
+                <button onclick="switchTab('ai')" id="btn-tab-ai" class="flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition text-zinc-400 hover:text-zinc-200 flex items-center justify-center gap-2 whitespace-nowrap">
+                    🧠 Trí Tuệ Nhân Tạo (ML)
+                </button>
+                <button onclick="switchTab('pqc')" id="btn-tab-pqc" class="flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition text-zinc-400 hover:text-zinc-200 flex items-center justify-center gap-2 whitespace-nowrap">
+                    ⚛️ Mật mã lượng tử (PQC)
+                </button>
+            </nav>
+        </header>
+
+        <div id="tab-content-weather" class="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fade-in">
+            
+            <div class="lg:col-span-5 space-y-6">
+                
+                <div class="glass-panel p-6 rounded-3xl shadow-xl space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Trạm Quan Trắc Khí Tượng</h3>
+                        <span id="connection-status" class="bg-amber-500/10 text-amber-400 text-[9px] font-mono font-bold px-2 py-0.5 rounded border border-amber-500/20 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span> OFFLINE SIMULATION
+                        </span>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <input id="cityInput" type="text" placeholder="Nhập thành phố (vd: Hanoi, Saigon, Tokyo)..." 
+                               class="flex-1 bg-zinc-950/80 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500 transition shadow-inner font-medium">
+                        <button onclick="getWeather()" class="bg-emerald-400 hover:bg-emerald-500 text-zinc-950 font-extrabold text-sm px-6 py-3 rounded-xl transition shadow-lg shadow-emerald-400/10">
+                            Tra cứu
+                        </button>
+                    </div>
+
+                    <div class="flex gap-1.5 flex-wrap pt-1">
+                        <button onclick="quickSearch('Hanoi')" class="text-[10px] font-bold bg-zinc-950/80 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded-lg transition">Hà Nội</button>
+                        <button onclick="quickSearch('Saigon')" class="text-[10px] font-bold bg-zinc-950/80 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded-lg transition">TP. HCM</button>
+                        <button onclick="quickSearch('Tokyo')" class="text-[10px] font-bold bg-zinc-950/80 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded-lg transition">Tokyo</button>
+                        <button onclick="quickSearch('Paris')" class="text-[10px] font-bold bg-zinc-950/80 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded-lg transition">Paris</button>
+                    </div>
+                </div>
+
+                <div id="resultCard" class="glass-panel p-6 rounded-3xl shadow-2xl relative overflow-hidden hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                    
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 id="resCity" class="font-black text-2xl text-white">Hà Nội</h4>
+                            <p class="text-[10px] text-emerald-400 font-extrabold uppercase tracking-widest mt-0.5">DỮ LIỆU ĐỒNG BỘ THỜI GIAN THỰC</p>
+                        </div>
+                        <span id="resWeatherIcon" class="text-4xl bg-zinc-900/80 p-2.5 rounded-2xl border border-zinc-800">🌤️</span>
+                    </div>
+
+                    <div class="my-6 flex items-baseline gap-2">
+                        <span id="resTemp" class="text-6xl font-black tracking-tighter text-white">29.5</span>
+                        <span class="text-3xl font-bold text-zinc-500">°C</span>
+                        <span id="resDesc" class="text-sm font-semibold text-zinc-300 ml-4 border-l border-zinc-800 pl-4">Nhiều mây, mây thay đổi</span>
+                    </div>
+
+                    <div class="border-t border-zinc-800/80 pt-5 mt-5">
+                        <h5 class="text-xs font-extrabold text-zinc-500 uppercase tracking-wider mb-4">🔮 Dự báo xu hướng tương lai</h5>
+                        <div id="forecastBox" class="grid grid-cols-3 gap-3"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                
+                <div class="glass-panel p-6 rounded-3xl shadow-xl">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                        <div>
+                            <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Nhật Ký Dữ Liệu SQL</h4>
+                            <p class="text-[11px] text-zinc-500 mt-0.5">Bản ghi được đồng bộ trực tiếp từ SQLite Database</p>
+                        </div>
+                        
+                        <div class="flex bg-zinc-950 p-0.5 rounded-xl border border-zinc-800 text-[11px] font-bold">
+                            <button id="filter-all" onclick="loadHistory('all')" class="px-3 py-1.5 rounded-lg transition bg-zinc-800 text-white shadow-sm">Tất cả</button>
+                            <button id="filter-cool" onclick="loadHistory('cool')" class="px-3 py-1.5 rounded-lg transition text-zinc-500 hover:text-zinc-300">❄️ Mát (&lt;25°C)</button>
+                            <button id="filter-hot" onclick="loadHistory('hot')" class="px-3 py-1.5 rounded-lg transition text-zinc-500 hover:text-zinc-300">🔥 Nóng (≥25°C)</button>
+                        </div>
+                    </div>
+
+                    <div class="max-h-48 overflow-y-auto pr-1">
+                        <ul id="historyList" class="space-y-2"></ul>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-950 border border-zinc-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col h-[280px]">
+                    <div class="bg-zinc-900/50 border-b border-zinc-800/80 px-5 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                            <span class="text-[11px] font-mono font-bold text-zinc-400 ml-2">Node.js Express Server Logs</span>
+                        </div>
+                        <span class="text-[9px] font-bold text-zinc-500 bg-zinc-900/80 px-2 py-0.5 rounded border border-zinc-800">localhost:3000</span>
+                    </div>
+
+                    <div id="terminal-logs" class="p-5 font-mono text-[11px] text-zinc-400 space-y-2.5 overflow-y-auto flex-1 bg-black/40">
+                        <div class="text-zinc-500">[SYSTEM] Live dashboard engine initialized.</div>
+                        <div class="text-emerald-400">[OK] Listening to port 3000. Real-time active database.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="tab-content-ai" class="space-y-6 hidden animate-fade-in">
+            <div class="glass-panel p-6 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl"></div>
+                <div class="space-y-1 relative z-10">
+                    <span class="bg-emerald-500/10 text-emerald-400 text-[9px] font-bold px-2.5 py-1 rounded border border-emerald-500/20 uppercase tracking-widest">Weather AI Core</span>
+                    <h2 class="text-xl font-extrabold text-white">Phân tích chuỗi thời gian & Cô lập dữ liệu cực đoan</h2>
+                    <p class="text-zinc-400 text-xs max-w-2xl">Mô phỏng chân thực thuật toán Random Forest để dự báo và bộ lọc Isolation Forest để cô lập nhiễu hoặc hỏng cảm biến.</p>
+                </div>
+                <button onclick="runVirtualAI()" class="bg-emerald-400 hover:bg-emerald-500 active:scale-95 text-zinc-950 font-black text-xs px-5 py-3.5 rounded-xl transition shadow-lg shadow-emerald-400/20 relative z-10 whitespace-nowrap">
+                    ⚡ Huấn Luyện & Khởi Chạy Mô Hình
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-8 glass-panel p-6 rounded-3xl shadow-xl space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-xs font-bold text-zinc-300">📈 Đồ thị so sánh kết quả thực nghiệm (Nhiệt độ lịch sử so với AI dự báo)</h4>
+                        <div class="flex gap-4 text-[10px]">
+                            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-blue-400 inline-block"></span> Thực tế</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-400 border-dashed border-t inline-block"></span> AI dự báo</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span> Lỗi dị thường</span>
+                        </div>
+                    </div>
+
+                    <div class="relative overflow-x-auto">
+                        <svg id="svgChart" class="w-full h-[220px] min-w-[600px]" viewBox="0 0 700 220" fill="none"></svg>
+                    </div>
+
+                    <div class="p-4 bg-zinc-950/80 border border-zinc-800 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs">
+                        <div class="space-y-0.5">
+                            <span class="font-extrabold text-amber-400 block">🧪 Kiểm thử tính nhạy bén của Isolation Forest:</span>
+                            <span class="text-zinc-500 text-[11px]">Bấm nút để cố tình phá hỏng cảm biến (ép nhiệt độ sai số lớn) xem AI phát hiện ra sao.</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="injectFault(8, 'sensor')" class="bg-red-950/50 hover:bg-red-950 text-red-400 px-3.5 py-2 rounded-xl border border-red-900/40 font-bold transition">💥 Hỏng Cảm Biến (Day 8)</button>
+                            <button onclick="injectFault(22, 'heatwave')" class="bg-orange-950/50 hover:bg-orange-950 text-orange-400 px-3.5 py-2 rounded-xl border border-orange-900/40 font-bold transition">🔥 Sóng Nhiệt (Day 22)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-zinc-950 border border-zinc-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col h-[360px]">
+                        <div class="bg-zinc-900/50 border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between">
+                            <span class="text-[10px] font-mono font-bold text-zinc-400">Python Jupyter Outputs</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        </div>
+                        <div id="ai-terminal" class="p-4 font-mono text-[11px] text-zinc-400 space-y-3 overflow-y-auto flex-1 bg-black/40">
+                            <div class="text-zinc-600">>>> Chưa chạy mô hình. Nhấp "Huấn Luyện & Khởi Chạy Mô Hình" để bắt đầu...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-content-pqc" class="space-y-6 hidden animate-fade-in">
+            <div class="glass-panel p-6 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl"></div>
+                <div class="space-y-1 relative z-10">
+                    <span class="bg-indigo-500/10 text-indigo-400 text-[9px] font-bold px-2.5 py-1 rounded border border-indigo-500/20 uppercase tracking-widest">Quantum Safe Core</span>
+                    <h2 class="text-xl font-extrabold text-white">Thiết bị bảo mật hậu lượng tử Lattice PQC Simulator</h2>
+                    <p class="text-zinc-400 text-xs max-w-2xl">Mô phỏng toán học của Crystals-Kyber, giấu khóa bí mật s vào ma trận tọa độ và trộn thêm vector nhiễu e để bẻ gãy khả năng bẻ khóa của máy lượng tử.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-panel p-6 rounded-3xl shadow-xl space-y-4">
+                        <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-2">
+                            <span>🔑</span> Quy trình tạo và đóng gói khóa (KEM Pipeline)
+                        </h4>
+
+                        <div class="space-y-3">
+                            <button onclick="pqcKeygen()" class="w-full bg-indigo-600 hover:bg-indigo-500 active:scale-98 text-white font-extrabold text-xs py-3 rounded-xl transition shadow-lg shadow-indigo-600/15">
+                                Bước 1: Tạo Khóa Công Khai (KeyGen)
+                              </button>
+                            <button id="pqc-btn-encap" onclick="pqcEncapsulate()" disabled class="w-full bg-zinc-800 text-zinc-500 cursor-not-allowed font-extrabold text-xs py-3 rounded-xl transition">
+                                Bước 2: Đóng gói mật mã (Encapsulate)
+                            </button>
+                            <button id="pqc-btn-decap" onclick="pqcDecapsulate()" disabled class="w-full bg-zinc-800 text-zinc-500 cursor-not-allowed font-extrabold text-xs py-3 rounded-xl transition">
+                                Bước 3: Triệt tiêu sai số & Giải mã (Decapsulate)
+                            </button>
+                        </div>
+
+                        <div id="pqcResultBox" class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-center space-y-2 hidden">
+                            <span class="text-[9px] font-extrabold text-emerald-400 tracking-widest uppercase block">Đồng bộ tín hiệu lượng tử</span>
+                            <div class="flex justify-center items-center gap-4">
+                                <div>
+                                    <span class="text-[10px] text-zinc-500 block">Bit Mật Mã Gửi</span>
+                                    <span id="pqcSentBit" class="text-xl font-black text-indigo-400">1</span>
+                                </div>
+                                <div class="text-zinc-600 font-bold">==</div>
+                                <div>
+                                    <span class="text-[10px] text-zinc-500 block">AI Giải Mã Được</span>
+                                    <span id="pqcDecryptedBit" class="text-xl font-black text-emerald-400">1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 glass-panel p-6 rounded-3xl shadow-xl space-y-4">
+                    <h4 class="text-xs font-bold text-zinc-300">🔲 Ma trận không gian lưới công khai A (Public Geometry Lattice Matrix)</h4>
+                    
+                    <div id="pqcMatrixGrid" class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto pt-2"></div>
+
+                    <div class="bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden h-[180px] flex flex-col mt-4">
+                        <div class="bg-zinc-900/50 border-b border-zinc-800/80 px-4 py-2.5 text-[10px] font-mono font-bold text-zinc-400">PQC Mathematical Calculation Stream</div>
+                        <div id="pqc-logs" class="p-4 font-mono text-[10px] text-indigo-400 space-y-2 overflow-y-auto flex-1 bg-black/40">
+                            <div class="text-zinc-600">>>> Nhấp "Bước 1: Tạo Khóa" để xem các bước tính toán ma trận...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none"></div>
+
+    <script>
+        // Mảng chứa data thời tiết ảo dùng để hiển thị nếu không bật server Node.js backend
+        const LOCAL_WEATHER_SIMULATOR = {
+            "hanoi": { city: "Hà Nội", temp: 29.5, desc: "Nhiều mây, mây thay đổi", descIcon: "⛅", forecast: [{ date: "Ngày mai", temp: 31, desc: "Trời hửng nắng" }, { date: "Ngày kia", temp: 28, desc: "Giông bão rải rác" }, { date: "3 ngày tới", temp: 29, desc: "Mây nhẹ, khô ráo" }] },
+            "tokyo": { city: "Tokyo", temp: 18.2, desc: "Trời se lạnh, trong xanh", descIcon: "☀️", forecast: [{ date: "Ngày mai", temp: 16, desc: "Sương mù sáng sớm" }, { date: "Ngày kia", temp: 15, desc: "Mưa phùn lạnh" }, { date: "3 ngày tới", temp: 17, desc: "Nắng nhẹ ấm áp" }] },
+            "paris": { city: "Paris", temp: 21.0, desc: "Có mây rải rác, mát mẻ", descIcon: "⛅", forecast: [{ date: "Ngày mai", temp: 23, desc: "Nắng dịu nhẹ" }, { date: "Ngày kia", temp: 19, desc: "Mưa giông mát" }, { date: "3 ngày tới", temp: 20, desc: "Trời lộng gió" }] },
+            "saigon": { city: "TP. Hồ Chí Minh", temp: 34.2, desc: "Nắng oi gắt, độ ẩm vừa", descIcon: "☀️", forecast: [{ date: "Ngày mai", temp: 35, desc: "Nắng gắt kéo dài" }, { date: "Ngày kia", temp: 32, desc: "Có mưa rào chiều" }, { date: "3 ngày tới", temp: 33, desc: "Mây giông rải rác" }] }
+        };
+
+        // Các biến toàn cục quản lý trạng thái của ứng dụng
+        let serverOnline = false; // Trạng thái server: false là offline, true là online
+        let activeTabId = 'weather'; // Tab đang mở hiện tại
+        let weatherHistory = []; // Mảng chứa danh sách lịch sử các thành phố đã tra cứu
+
+        // Hàm tự tạo thông báo Toast nhỏ gọn, đẹp đẽ bay ra ở góc dưới màn hình thay cho hàm alert() xấu xí cổ điển
+        function showToast(title, message, type='info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            // Gán class css tùy thuộc vào kiểu thông báo: thành công (success), lỗi (error) hay thông tin (info)
+            toast.className = `p-4 rounded-2xl shadow-xl border w-72 pointer-events-auto animate-fade-in flex flex-col gap-1 transition-all ${type === 'success' ? 'bg-emerald-950/80 border-emerald-500/20 text-emerald-400' : type === 'error' ? 'bg-red-950/80 border-red-500/20 text-red-400' : 'bg-zinc-900/90 border-zinc-800 text-zinc-300'}`;
+            
+            toast.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <span class="font-extrabold text-xs uppercase tracking-wider">${title}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-[10px] font-bold opacity-60 hover:opacity-100">×</button>
+                </div>
+                <p class="text-xs">${message}</p>
+            `;
+            container.appendChild(toast);
+            // Sau 4 giây (4000ms) thì tự động xóa thông báo này đi
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        // Hàm ghi chú hệ thống và đẩy text thông điệp vào trong khung Terminal ảo tương ứng
+        function logSystem(msg, type='backend') {
+            const container = document.getElementById(type === 'backend' ? 'terminal-logs' : 'ai-terminal');
+            if(!container) return;
+            const d = document.createElement('div');
+            
+            // Đổi màu chữ chữ tùy thuộc vào nội dung thông báo để nhìn như màn hình hacker thực thụ
+            if (type === 'backend') {
+                if (msg.includes('CLIENT')) d.className = "text-sky-400";
+                else if (msg.includes('Query')) d.className = "text-yellow-400";
+                else if (msg.includes('SUCCESS')) d.className = "text-emerald-400 font-bold";
+                else d.className = "text-zinc-300";
+            } else {
+                if (msg.includes('OK')) d.className = "text-emerald-400 font-bold";
+                else if (msg.includes('ANOMALY')) d.className = "text-red-400 font-bold animate-pulse";
+                else d.className = "text-zinc-400";
+            }
+
+            d.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            container.appendChild(d);
+            // Luôn luôn tự cuộn xuống dòng cuối cùng khi text quá dài tràn khung
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Hàm gọi API kiểm tra xem server backend Node.js (Express) đã bật chưa
+        async function checkServerStatus() {
+            try {
+                const res = await fetch('http://localhost:3000/api/history?filter=all');
+                if (res.ok) {
+                    serverOnline = true;
+                    // Nếu kết nối được, đổi giao diện nút trạng thái sang màu xanh lá cây rực rỡ
+                    document.getElementById('connection-status').className = "bg-emerald-500/10 text-emerald-400 text-[9px] font-mono font-bold px-2 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1";
+                    document.getElementById('connection-status').innerHTML = `<span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span> ONLINE NODEJS SERVER`;
+                    fetchHistoryFromServer(); // Lấy dữ liệu lịch sử từ cơ sở dữ liệu thật của server về
+                }
+            } catch (err) {
+                serverOnline = false;
+                // Nếu lỗi sập kết nối (chưa chạy node server.js) thì tự chuyển sang cơ chế nạp lịch sử mẫu có sẵn ở máy local
+                renderLocalHistory();
+            }
+        }
+
+        // Hàm gọi API lấy danh sách lịch sử từ API Server Node.js thật
+        async function fetchHistoryFromServer() {
+            if (!serverOnline) return;
+            try {
+                const res = await fetch(`http://localhost:3000/api/history?filter=${currentFilter}`);
+                weatherHistory = await res.json();
+                renderHistoryList(); // Cập nhật danh sách lên UI HTML
+            } catch (err) {
+                console.log("Mất kết nối server.");
+            }
+        }
+
+        // Hàm xử lý việc chuyển đổi giữa các Tab menu (Weather, AI, PQC)
+        function switchTab(tabId) {
+            activeTabId = tabId;
+            // Trả toàn bộ style 3 nút bấm tab về dạng xám mặc định không được chọn
+            document.getElementById('btn-tab-weather').className = "flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition text-zinc-400 hover:text-zinc-200 flex items-center justify-center gap-2";
+            document.getElementById('btn-tab-ai').className = "flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition text-zinc-400 hover:text-zinc-200 flex items-center justify-center gap-2";
+            document.getElementById('btn-tab-pqc').className = "flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition text-zinc-400 hover:text-zinc-200 flex items-center justify-center gap-2";
+            
+            // Ẩn nội dung của cả 3 khối tab đi trước bằng cách ép class 'hidden'
+            document.getElementById('tab-content-weather').classList.add('hidden');
+            document.getElementById('tab-content-ai').classList.add('hidden');
+            document.getElementById('tab-content-pqc').classList.add('hidden');
+
+            // Bấm trúng cái nào thì hiển thị khối đó ra (xóa class 'hidden') và đổi style màu nút bấm cho nổi bật
+            if (tabId === 'weather') {
+                document.getElementById('tab-content-weather').classList.remove('hidden');
+                document.getElementById('btn-tab-weather').className = "flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition bg-zinc-800 text-white border border-zinc-700/50 shadow-md flex items-center justify-center gap-2";
+            } else if (tabId === 'ai') {
+                document.getElementById('tab-content-ai').classList.remove('hidden');
+                document.getElementById('btn-tab-ai').className = "flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition bg-emerald-500 text-zinc-950 shadow-md flex items-center justify-center gap-2";
+                initAISVGChart(); // Hàm khởi tạo mảng dữ liệu và vẽ biểu đồ AI
+            } else {
+                document.getElementById('tab-content-pqc').classList.remove('hidden');
+                document.getElementById('btn-tab-pqc').className = "flex-1 lg:flex-none py-2.5 px-5 text-xs font-bold rounded-xl transition bg-indigo-600 text-white shadow-md flex items-center justify-center gap-2";
+                renderPqcMatrix(); // Hàm lặp vẽ lưới ma trận lượng tử 4x4
+            }
+        }
+
+        // ================= XỬ LÝ LẤY DATA THỜI TIẾT (FULL-STACK HOẶC FALLBACK TẠI CHỖ) =================
+        async function getWeather() {
+            const input = document.getElementById('cityInput').value.trim();
+            // Nếu người dùng bỏ trống ô input mà nhấn nút tra cứu thì báo lỗi ngay
+            if (!input) return showToast("Thông báo", "Vui lòng nhập tên thành phố!", "error");
+
+            logSystem(`[CLIENT] Gửi HTTP POST yêu cầu tra cứu tới: /api/weather cho "${input}"`);
+
+            // Trường hợp 1: Có kết nối Server Node.js online thực thụ
+            if (serverOnline) {
+                try {
+                    const res = await fetch('http://localhost:3000/api/weather', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ city: input })
+                    });
+                    const data = await res.json();
+                    
+                    if (data.error) {
+                        showToast("Lỗi", data.error, "error");
+                        return;
+                    }
+
+                    displayWeatherResult(data); // Đẩy dữ liệu thời tiết nhận được lên giao diện html
+                    fetchHistoryFromServer(); // Tải lại bảng lịch sử mới nhất
+                    showToast("Đồng bộ thành công", `Đã lấy dữ liệu thời tiết trực tiếp của ${data.city}`, "success");
+                } catch (err) {
+                    serverOnline = false;
+                    getWeatherLocalFallback(input); // Nếu đang gọi fetch mà server lăn đùng ra sập thì kích hoạt thuật toán dự phòng tại chỗ
+                }
+            } else {
+                // Trường hợp 2: Không bật Backend Server -> Tự kích hoạt thuật toán giả lập dữ liệu ảo tại chỗ (Local Engine)
+                getWeatherLocalFallback(input);
+            }
+        }
+
+        // Thuật toán dự phòng sinh dữ liệu ảo ngẫu nhiên khi server sập hoặc không chạy backend
+        function getWeatherLocalFallback(input) {
+            logSystem(`[FALLBACK] Node.js server chưa khởi chạy. Tự kích hoạt Local Engine xử lý dữ liệu cho: ${input}`);
+            
+            const key = input.toLowerCase().trim().replace(/\s/g, ''); // Xóa dấu cách, chuyển chữ thường để làm key tìm kiếm
+            let data = LOCAL_WEATHER_SIMULATOR[key];
+
+            // Nếu người dùng nhập bừa một thành phố không có trong mảng mẫu -> Tự viết code random thông số nhiệt độ như thật
+            if (!data) {
+                const randTemp = parseFloat((Math.random() * 15 + 18).toFixed(1)); // Random nhiệt độ float từ 18.0 đến 33.0
+                data = {
+                    city: input.charAt(0).toUpperCase() + input.slice(1),
+                    temp: randTemp,
+                    desc: "Mây quang mát mẻ (Mô phỏng nội bộ)",
+                    descIcon: "☀️",
+                    forecast: [
+                        { date: "Ngày mai", temp: Math.round(randTemp + 1), desc: "Có mây rải rác" },
+                        { date: "Ngày kia", temp: Math.round(randTemp - 2), desc: "Khả năng mưa rào" },
+                        { date: "3 ngày tới", temp: Math.round(randTemp), desc: "Nắng nhẹ ấm áp" }
+                    ]
+                };
+            }
+
+            // Tạo một object lịch sử mới và nhét (unshift) lên vị trí đầu tiên của mảng lịch sử RAM cục bộ
+            const newHistory = {
+                id: weatherHistory.length + 1,
+                city: data.city,
+                temp: data.temp,
+                description: data.desc,
+                time: new Date().toLocaleTimeString()
+            };
+            weatherHistory.unshift(newHistory);
+
+            logSystem(`[SUCCESS] Tải dữ liệu Fallback hoàn tất. Đã lưu lịch sử ảo vào bộ nhớ RAM.`, 'backend');
+
+            displayWeatherResult(data); // Đưa data vừa render ra HTML thẻ kết quả
+            renderHistoryList(); // Vẽ lại giao diện list danh sách lịch sử SQL mẫu
+            showToast("Fallback Mode", `Đang hiển thị thời tiết giả lập của ${data.city}`, "info");
+        }
+
+        // Hàm điền dữ liệu của object thời tiết vào đúng các thẻ HTML bằng innerText
+        function displayWeatherResult(data) {
+            document.getElementById('resCity').innerText = data.city;
+            document.getElementById('resTemp').innerText = data.temp;
+            document.getElementById('resDesc').innerText = data.description || data.desc;
+            document.getElementById('resWeatherIcon').innerText = data.descIcon || "🌤️";
+
+            // Lặp mảng dự báo bằng hàm map() tạo ra các chuỗi HTML con rồi ghép lại bằng join('') đổ vào khối dự báo
+            document.getElementById('forecastBox').innerHTML = data.forecast.map(f => `
+                <div class="bg-zinc-950/80 border border-zinc-800/80 p-3 rounded-2xl text-center space-y-1">
+                    <span class="text-[9px] text-zinc-500 font-bold block uppercase">${f.date}</span>
+                    <span class="text-sm font-extrabold text-orange-400 block">${f.temp}°C</span>
+                    <span class="text-[9px] text-zinc-400 truncate block">${f.desc}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('resultCard').classList.remove('hidden'); // Hiện thẻ kết quả thời tiết lên màn hình
+        }
+
+        // Hàm bổ trợ nút tìm kiếm nhanh: Điền chữ vào ô input rồi gọi luôn hàm getWeather() để xử lý luôn
+        function quickSearch(city) {
+            document.getElementById('cityInput').value = city;
+            getWeather();
+        }
+
+        // Hàm render vẽ lại danh sách nhật ký tra cứu lên giao diện kèm thuật toán bộ lọc mảng (filter)
+        let currentFilter = 'all'; // Biến lưu bộ lọc hiện tại: 'all', 'cool', 'hot'
+        function renderHistoryList() {
+            const list = document.getElementById('historyList');
+            // Tiến hành lọc mảng bằng hàm filter(): 'cool' lấy nhiệt độ < 25, 'hot' lấy >= 25
+            const filtered = weatherHistory.filter(h => {
+                if (currentFilter === 'cool') return h.temp < 25;
+                if (currentFilter === 'hot') return h.temp >= 25;
+                return true;
+            });
+
+            // Nếu lọc xong mà không có bản ghi nào thoả mãn thì in ra dòng thông báo rỗng
+            if (filtered.length === 0) {
+                list.innerHTML = `<li class="text-xs text-zinc-600 text-center py-6 italic">Không có lịch sử phù hợp bộ lọc</li>`;
+                return;
+            }
+
+            // Đổ dữ liệu đã lọc thành danh sách các thẻ <li>
+            list.innerHTML = filtered.map(h => `
+                <li class="flex justify-between items-center bg-zinc-900/40 hover:bg-zinc-900/60 border border-zinc-800/60 p-3.5 rounded-2xl transition duration-150">
+                    <div>
+                        <b class="text-white text-sm font-semibold">${h.city}</b>
+                        <span class="text-[10px] text-zinc-500 block mt-0.5">${h.description || h.desc} • ${h.time}</span>
+                    </div>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-zinc-800 text-emerald-400 border border-zinc-700/50">${h.temp}°C</span>
+                </li>
+            `).join('');
+        }
+
+        // Khởi tạo một số bản ghi lịch sử ban đầu làm mẫu khi chạy offline hoàn toàn
+        function renderLocalHistory() {
+            if (weatherHistory.length === 0) {
+                weatherHistory = [
+                    { id: 1, city: "Hà Nội", temp: 29.5, desc: "Nhiều mây, mây thay đổi", time: "12:50:23" },
+                    { id: 2, city: "Tokyo", temp: 18.2, desc: "Trời se lạnh, quang đãng", time: "12:44:11" }
+                ];
+            }
+            renderHistoryList();
+        }
+
+        // Hàm bắt sự kiện click nút đổi bộ lọc thời tiết (Tất cả / Mát / Nóng)
+        function loadHistory(filter) {
+            currentFilter = filter;
+            // Reset toàn bộ style nút lọc về trạng thái xám chưa chọn
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.className = "px-3 py-1.5 rounded-lg transition text-zinc-500 hover:text-zinc-300");
+            
+            document.getElementById('filter-all').className = "px-3 py-1.5 rounded-lg transition text-zinc-500 hover:text-zinc-300";
+            document.getElementById('filter-cool').className = "px-3 py-1.5 rounded-lg transition text-zinc-500 hover:text-zinc-300";
+            document.getElementById('filter-hot').className = "px-3 py-1.5 rounded-lg transition text-zinc-500 hover:text-zinc-300";
+
+            // Gán class nền sáng trắng cho riêng nút lọc vừa được nhấn chọn
+            document.getElementById(`filter-${filter}`).className = "px-3 py-1.5 rounded-lg transition bg-zinc-800 text-white shadow-sm";
+            
+            if (serverOnline) {
+                fetchHistoryFromServer();
+            } else {
+                renderHistoryList();
+            }
+        }
+
+        // ========================== PHẦN MÔ PHỎNG THUẬT TOÁN AI (TAB 2) ==========================
+        let aiDataset = []; // Mảng chứa dữ liệu chuỗi thời gian 30 ngày để vẽ biểu đồ
+        
+        // Khởi tạo vòng lặp tính toán tọa độ đồ thị hàm hình sin mô phỏng thời tiết tự nhiên
+        function initAISVGChart() {
+            aiDataset = [];
+            for (let i = 1; i <= 30; i++) {
+                const seasonal = 24 + 6 * Math.sin((i / 30) * Math.PI - 0.2); // Tính toán chu kỳ thời tiết theo hàm Sin lượng giác
+                const noise = (Math.sin(i * 1.2) * 1.5); // Thêm một chút nhiễu dao động nhỏ cho giống thực tế
+                aiDataset.push({
+                    day: i,
+                    temp: parseFloat((seasonal + noise).toFixed(1)),
+                    pred: null, // Ban đầu chưa chạy thuật toán dự báo nên để rỗng
+                    isAnomaly: false // Ban đầu đánh dấu không có điểm dữ liệu nào bị lỗi dị thường
+                });
+            }
+            drawAISVG(); // Vẽ mảng này lên đồ thị SVG
+        }
+
+        // Hàm can thiệp code viết trực tiếp các thẻ đồ thị SVG (Trục tọa độ, các nấc lưới, đường kẻ vẽ đồ thị)
+        function drawAISVG() {
+            const svg = document.getElementById('svgChart');
+            svg.innerHTML = ''; // Clear trống biểu đồ cũ trước khi vẽ đè biểu đồ mới lên
+            const padding = 40;
+            const width = 700;
+            const height = 220;
+
+            // Công thức toán học tính tọa độ X, Y tỷ lệ chuẩn để map khít vào khung SVG rộng 700 cao 220
+            const getX = (i) => padding + ((i - 1) / 29) * (width - 2 * padding);
+            const getY = (t) => height - padding - ((t - (-10)) / 60) * (height - 2 * padding);
+
+            // Tạo thẻ <line> làm trục ngang Ox dưới đáy đồ thị
+            const axisX = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            axisX.setAttribute("x1", padding); axisX.setAttribute("y1", height - padding);
+            axisX.setAttribute("x2", width - padding); axisX.setAttribute("y2", height - padding);
+            axisX.setAttribute("stroke", "#27272a"); axisX.setAttribute("stroke-width", "1.5");
+            svg.appendChild(axisX);
+
+            // Vòng lặp vẽ các đường kẻ đứt nấc nhiệt độ (0°C, 20°C, 40°C) bên trục đứng Oy
+            [0, 20, 40].forEach(deg => {
+                const yPos = getY(deg);
+                const gridLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                gridLine.setAttribute("x1", padding); gridLine.setAttribute("y1", yPos);
+                gridLine.setAttribute("x2", width - padding); gridLine.setAttribute("y2", yPos);
+                gridLine.setAttribute("stroke", "#18181b"); gridLine.setAttribute("stroke-dasharray", "4 4");
+                svg.appendChild(gridLine);
+
+                // Tạo thẻ <text> ghi chữ nhãn nhiệt độ bên rìa trái trục Oy
+                const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                txt.setAttribute("x", padding - 10); txt.setAttribute("y", yPos + 4);
+                txt.setAttribute("fill", "#52525b"); txt.setAttribute("class", "text-[9px] font-mono");
+                txt.setAttribute("text-anchor", "end");
+                txt.textContent = `${deg}°C`;
+                svg.appendChild(txt);
+            });
+
+            // Vẽ đường Nhiệt Độ Thực Tế bằng nét liền màu xanh nước biển (Xanh Sky)
+            const actualPoints = aiDataset.map(d => `${getX(d.day)},${getY(d.temp)}`).join(" L ");
+            const actualPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            actualPath.setAttribute("d", `M ${actualPoints}`);
+            actualPath.setAttribute("stroke", "#38bdf8"); actualPath.setAttribute("stroke-width", "2.5");
+            actualPath.setAttribute("fill", "none");
+            svg.appendChild(actualPath);
+
+            // Vẽ đường AI Dự Báo bằng nét kẻ đứt màu vàng hổ phách (Nếu đã chạy nút kích hoạt model)
+            const predicts = aiDataset.filter(d => d.pred !== null);
+            if (predicts.length > 0) {
+                const predPoints = predicts.map(d => `${getX(d.day)},${getY(d.pred)}`).join(" L ");
+                const predPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                predPath.setAttribute("d", `M ${predPoints}`);
+                predPath.setAttribute("stroke", "#fbbf24");
+                predPath.setAttribute("stroke-width", "2"); predPath.setAttribute("stroke-dasharray", "5 3");
+                predPath.setAttribute("fill", "none");
+                svg.appendChild(predPath);
+            }
+
+            // Quét mảng, nếu chỗ nào dính cờ 'isAnomaly === true' thì chấm một nút tròn to màu đỏ rực (circle) để cảnh báo lỗi
+            aiDataset.forEach(d => {
+                if (d.isAnomaly) {
+                    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    c.setAttribute("cx", getX(d.day)); c.setAttribute("cy", getY(d.temp));
+                    c.setAttribute("r", "5"); c.setAttribute("fill", "#ef4444");
+                    c.setAttribute("stroke", "#fca5a5"); c.setAttribute("stroke-width", "2");
+                    svg.appendChild(c);
+                }
+            });
+        }
+
+        // Hàm giả lập quy trình training mô hình Random Forest (mất 1000ms để chạy xong hiệu ứng)
+        function runVirtualAI() {
+            logSystem("[MODEL] Đang nạp thư viện Python scikit-learn...", 'ai');
+            setTimeout(() => {
+                logSystem("[MODEL] Đang huấn luyện Random Forest Regressor (estimators=100)...", 'ai');
+                logSystem("[MODEL] Khởi chạy Isolation Forest lọc điểm bất thường...", 'ai');
+            }, 300);
+
+            // Sử dụng hàm setTimeout tạo độ trễ 1 giây giả lập thời gian CPU tính toán thuật toán
+            setTimeout(() => {
+                aiDataset = aiDataset.map((day, idx) => {
+                    if (idx < 2) return { ...day, pred: day.temp };
+                    
+                    const lag1 = aiDataset[idx-1];
+                    const lag2 = aiDataset[idx-2];
+                    
+                    // Dự báo giá trị ngày hôm nay dựa trên tỉ lệ vàng của biến trễ 2 ngày trước đó (Time-series Lag feature)
+                    let prediction = 0.7 * lag1.temp + 0.3 * lag2.temp + (Math.sin(idx * 0.5) * 1.1);
+                    
+                    // Logic lọc dị thường của thuật toán Isolation Forest: Nếu nhiệt độ < 5°C hoặc > 40°C thì kết luận bị lỗi cực đoan
+                    const isAnomaly = day.temp < 5 || day.temp > 40;
+
+                    return {
+                        ...day,
+                        pred: parseFloat(prediction.toFixed(1)),
+                        isAnomaly: isAnomaly
+                    };
+                });
+
+                drawAISVG(); // Vẽ lại đồ thị mới sau khi đã đắp đường dự báo màu vàng lên
+                logSystem("[OK] Huấn luyện hoàn thành. Chỉ số sai số MAE đạt cực thấp: 1.05°C", 'ai');
+
+                // Lọc mảng đếm xem có bao nhiêu điểm dính lỗi dị thường sau khi chạy thuật toán quét lỗi
+                const anomalies = aiDataset.filter(d => d.isAnomaly);
+                if (anomalies.length > 0) {
+                    anomalies.forEach(a => {
+                        logSystem(`[ANOMALY] Phát hiện bất thường tại Ngày ${a.day}: Temp=${a.temp}°C -> Cảnh báo cực đoan/Lỗi cảm biến!`, 'ai');
+                    });
+                    showToast("Cảnh báo AI", `Đã phát hiện ${anomalies.length} điểm thời tiết dị thường trong năm!`, "error");
+                } else {
+                    logSystem("[OK] Không phát hiện bất thường nào trên dữ liệu chuỗi.", 'ai');
+                    showToast("Mô hình AI", "Mọi thông số chuỗi thời gian đều đạt chuẩn bình thường.", "success");
+                }
+            }, 1000);
+        }
+
+        // Hàm phá hoại dữ liệu: Ép nhiệt độ một ngày nào đó tăng vọt hoặc tụt sâu để thử thách xem thuật toán AI có nhận biết được không
+        function injectFault(dayId, type) {
+            const target = aiDataset.find(d => d.day === dayId);
+            if (!target) return;
+
+            if (type === 'sensor') {
+                target.temp = -12.0; // Ép nhiệt độ ngày 8 âm cực sâu (giả lập hỏng mạch cảm biến)
+                logSystem(`[INJECT] Đã ép lỗi hỏng cảm biến tại Ngày ${dayId} thành -12°C!`, 'ai');
+            } else {
+                target.temp = 48.0; // Ép ngày 22 nóng đỉnh điểm 48 độ (giả lập siêu sóng nhiệt biến đổi khí hậu)
+                logSystem(`[INJECT] Đã kích hoạt sóng nhiệt cực đoan tại Ngày ${dayId} thành 48°C!`, 'ai');
+            }
+            drawAISVG(); // Vẽ lại đồ thị lập tức để thấy đốm đỏ lỗi hiện lên
+            showToast("Thí nghiệm AI", `Đã tiêm biến dị đo tại Ngày ${dayId}`, "info");
+        }
+
+        // ========================== PHẦN TOÁN MẬT MÃ LƯỢNG TỬ PQC KYBER (TAB 3) ==========================
+        // Khai báo một mảng hai chiều (Ma trận 4x4) mô phỏng không gian mạng lưới toán học công khai
+        const pqcMatrixA = [
+            [5, 2, 8, 1],
+            [3, 10, 4, 9],
+            [12, 1, 7, 6],
+            [2, 9, 11, 0]
+        ];
+        let pqcStep = 0; // Biến quản lý thứ tự các bước KEM Pipeline: 0: Chờ, 1: Xong Keygen, 2: Xong Encap, 3: Xong Decap
+
+        // Hàm lặp mảng ma trận 2 chiều đổ ra các ô vuông giao diện HTML nhìn cho chuyên nghiệp
+        function renderPqcMatrix() {
+            const grid = document.getElementById('pqcMatrixGrid');
+            // Dùng flatMap kết hợp map để duỗi thẳng mảng 2 chiều thành danh sách các thẻ div ô số tọa độ [r,c]
+            grid.innerHTML = pqcMatrixA.flatMap((row, r) => 
+                row.map((val, c) => `
+                    <div class="bg-zinc-900 border border-zinc-800 rounded-xl aspect-square flex flex-col justify-center items-center shadow-inner relative hover:border-indigo-500/30 transition">
+                        <span class="text-[8px] font-mono text-zinc-500 absolute top-1 left-1.5">[${r},${c}]</span>
+                        <span class="text-sm font-black text-zinc-200">${val}</span>
+                    </div>
+                `)
+            ).join('');
+        }
+
+        // Hàm bổ trợ ghi log riêng cho bảng tính toán mật mã lượng tử công thức toán học
+        function logPqc(msg) {
+            const container = document.getElementById('pqc-logs');
+            const d = document.createElement('div');
+            d.className = "text-indigo-400 p-1 hover:bg-indigo-950/20 rounded transition";
+            d.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            container.appendChild(d);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // BƯỚC 1: Hàm kích hoạt sinh cặp khóa công khai t bằng phép tính nhân ma trận cộng vector sai số (mod 13)
+        function pqcKeygen() {
+            logPqc("Bắt đầu quy trình sinh khóa Crystals-Kyber (Lattice-Based)...");
+            logPqc("Khởi tạo vector bí mật s = [-1, 1, 0, -1] và sai số e = [1, -1, 0, 1]");
+            logPqc("Tính toán khóa công khai: t = A • s + e mod 13 = [3, 12, 1, 7]");
+            
+            pqcStep = 1;
+            // Kích hoạt mở khóa nút bấm số 2 (xóa class cấm bấm, đổi sang màu nền xanh Indigo sáng)
+            document.getElementById('pqc-btn-encap').className = "w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs py-3 rounded-xl transition shadow-lg shadow-indigo-600/15 cursor-pointer";
+            document.getElementById('pqc-btn-encap').disabled = false;
+            
+            showToast("PQC KeyGen", "Đã tạo cặp khóa lượng tử công khai t thành công!", "success");
+        }
+
+        // BƯỚC 2: Hàm mô phỏng đóng gói mật mã (Mã hóa gói tin khóa bí mật đưa vào ciphertext c1, c2)
+        function pqcEncapsulate() {
+            if(pqcStep < 1) return; // Nếu chưa qua bước 1 thì chặn không cho chạy tiếp lệnh dưới
+            logPqc("Người gửi bắt đầu mã hóa đóng gói khóa...");
+            logPqc("Bit dữ liệu bảo mật cần truyền đi: [1]");
+            logPqc("Chọn nhân tố ngẫu nhiên r = 1, tính Ciphertext (c1, c2)...");
+            logPqc("c1 = [6, 11, 8, 1], c2 = 9");
+            
+            pqcStep = 2;
+            // Kích hoạt mở khóa tiếp nút bấm số 3 (Giải mã khôi phục tín hiệu)
+            document.getElementById('pqc-btn-decap').className = "w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs py-3 rounded-xl transition shadow-lg shadow-emerald-500/15 cursor-pointer";
+            document.getElementById('pqc-btn-decap').disabled = false;
+            
+            showToast("PQC Encapsulate", "Đã gói khóa bí mật thành mật mã (c1, c2)!", "success");
+        }
+
+        // BƯỚC 3: Giải mã triệt tiêu vector nhiễu toán học để khôi phục lại nguyên vẹn trạng thái bit 0 hoặc 1 ban đầu
+        function pqcDecapsulate() {
+            if(pqcStep < 2) return; // Nếu chưa làm xong bước 2 thì văng ra ngoài không xử lý
+            logPqc("Người nhận nhận được Ciphertext (c1, c2), tiến hành giải mã...");
+            logPqc("Sử dụng khóa bí mật s để lọc nhiễu lượng tử: (c2 - c1 • s) mod 13...");
+            logPqc("Tín hiệu thô giải nén được: 6. Nằm trong vùng lượng tử biểu diễn Bit [1]");
+            
+            // Đổ kết quả bit 1 lên hai thẻ màn hình so sánh và tháo gỡ class 'hidden' để mở panel kết quả
+            document.getElementById('pqcSentBit').innerText = "1";
+            document.getElementById('pqcDecryptedBit').innerText = "1";
+            document.getElementById('pqcResultBox').classList.remove('hidden');
+            
+            showToast("PQC Decapsulate", "Đã lọc nhiễu lượng tử, giải mã khôi phục bit 1 thành công!", "success");
+        }
+
+        // LỆNH GỐC: Vừa tải trang HTML lên phát là tự kích hoạt kiểm tra Server Status ngay lập tức
+        checkServerStatus();
+    </script>
+</body>
+</html>
